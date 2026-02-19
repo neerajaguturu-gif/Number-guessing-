@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Number Guessing Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+            padding-top: 50px;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 300px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input {
+            padding: 8px;
+            width: 80%;
+            margin: 10px 0;
+        }
+        button {
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Number Guessing Game 🎯</h2>
+    <p>Guess a number between 1 and 100</p>
+    <input type="number" id="guessInput" placeholder="Enter your guess">
+    <br>
+    <button onclick="checkGuess()">Check</button>
+    <button onclick="resetGame()">Reset</button>
+    <p id="result"></p>
+</div>
+
+<script>
+    let randomNumber = Math.floor(Math.random() * 100) + 1;
+
+    function checkGuess() {
+        let userGuess = Number(document.getElementById("guessInput").value);
+        let result = document.getElementById("result");
+
+        if (!userGuess) {
+            result.textContent = "Please enter a valid number!";
+            return;
+        }
+
+        if (userGuess === randomNumber) {
+            result.textContent = "🎉 Correct! You guessed the number!";
+        } else if (userGuess < randomNumber) {
+            result.textContent = "⬆️ Too low! Try a higher number.";
+        } else {
+            result.textContent = "⬇️ Too high! Try a lower number.";
+        }
+    }
+
+    function resetGame() {
+        randomNumber = Math.floor(Math.random() * 100) + 1;
+        document.getElementById("guessInput").value = "";
+        document.getElementById("result").textContent = "Game reset! Start guessing again.";
+    }
+</script>
+
+</body>
+</html>
